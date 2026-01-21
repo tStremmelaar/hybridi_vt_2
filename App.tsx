@@ -22,7 +22,7 @@ export default function App() {
       >
         <View style={styles.modal}>
           <Text style={styles.text}>This is modal...</Text>
-          <Pressable onPress={() => setModalOpen(true)}>
+          <Pressable onPress={() => setModalOpen(false)}>
             <Text style={[styles.text, styles.close]}>Close</Text>
           </Pressable>
         </View>
