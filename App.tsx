@@ -1,21 +1,27 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function App() {
+  const [modalOpen, setModalOpen] = useState<boolean>(false)
+
   return (
     <SafeAreaView>
       <StatusBar style="auto" />
-        <Text>Open up App.tsx to start working on your app!</Text>
+        <Pressable onPress={() => setModalOpen(true)}>
+          <Text>Show modal message</Text>
+        </Pressable>
+        { modalOpen && <Pressable onPress={() => setModalOpen(false)}>
+          <Text style={styles.placeholder}>PLACEHOLDER close</Text>
+        </Pressable>
+        }
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: 'f00',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  placeholder: {
+    paddingTop: 100,
+  }
 });
