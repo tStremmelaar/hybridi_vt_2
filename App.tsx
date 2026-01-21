@@ -16,8 +16,8 @@ export default function App() {
       </View>
       <Modal
         animationType='slide'
+        backdropColor='#fffb'
         onRequestClose={() => setModalOpen(false)}
-        transparent={true}
         visible={modalOpen}
       >
         <View style={styles.modal}>
@@ -33,16 +33,35 @@ export default function App() {
 
 const styles = StyleSheet.create({
   main: {
-    
+    alignItems: 'center',
+    justifyContent: 'center',
+
+    height: '100%',
   },
   modal: {
+    alignItems: 'center',
+
     width: '100%',
-    backgroundColor: '#ccc',
+    padding: 20,
+    marginTop: 100,
+
+    backgroundColor: '#bbb',
+
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 12,
+    },
+    shadowOpacity: 0.58,
+    shadowRadius: 16.00,
+
+    elevation: 24,
   },
   text: {
     fontSize: 24
   },
   close: {
+    marginTop: 100,
     fontWeight: 'bold'
   },
 });
